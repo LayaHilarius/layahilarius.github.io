@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon.tsx'
 import TeardownPage from './TeardownPage.tsx'
+import StripeNote from './StripeNote.tsx'
 import { teardowns } from './teardown.ts'
 import {
   about,
@@ -60,7 +61,7 @@ export default function App() {
           <a href="#contact">Contact</a>
         </nav>
       </header>
-      <main>{teardown ? <TeardownPage t={teardown} /> : project ? <ProjectPage project={project} /> : <Home />}</main>
+      <main>{hash === '#/stripe' ? <StripeNote /> : teardown ? <TeardownPage t={teardown} /> : project ? <ProjectPage project={project} /> : <Home />}</main>
       <footer className="footer" id="contact">
         <div className="cta">
           <span className="cta-icon"><Icon name="check" size={26} /></span>
